@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xin Shu - Academic Homepage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --accent: #e74c3c;
+            --text: #2c3e50;
+            --text-light: #5d6d7e;
+            --bg: #fdfdfd;
+            --bg-alt: #f4f6f7;
+            --border: #d5dbdb;
+            --card-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--primary);
+            color: #fff;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 56px;
+        }
+
+        .nav-brand {
+            font-family: 'Roboto Slab', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-links { display: flex; gap: 4px; }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Hero / About */
+        .hero {
+            margin-top: 56px;
+            padding: 60px 24px 50px;
+            background: linear-gradient(135deg, var(--bg-alt) 0%, #e8f0f2 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 48px;
+            align-items: flex-start;
+        }
+
+        .avatar-col {
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .social-links a {
+            color: var(--primary);
+            font-size: 20px;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover { color: var(--accent); }
+
+        .bio-col { flex: 1; }
+
+        .bio-col h1 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .bio-col .title {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .bio-col .bio-text {
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .bio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .bio-tag {
+            background: var(--primary);
+            color: #fff;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* Sections */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .section:nth-child(even) {
+            background: var(--bg-alt);
+            max-width: 100%;
+        }
+
+        .section:nth-child(even) .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 28px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-light);
+            display: inline-block;
+        }
+
+        /* Timeline */
+        .timeline { position: relative; padding-left: 28px; }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 4px;
+            bottom: 4px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 2px var(--primary-light);
+        }
+
+        .timeline-item h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .timeline-item .inst {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .timeline-item .date {
+            font-size: 13px;
+            color: var(--primary-light);
+            font-weight: 500;
+        }
+
+        .timeline-item .detail {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* Publications */
+        .pub-list { list-style: none; }
+
+        .pub-item {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pub-item:last-child { border-bottom: none; }
+
+        .pub-title {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .pub-authors {
+            font-size: 13.5px;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .pub-authors .me { font-weight: 700; color: var(--primary); }
+
+        .pub-venue {
+            font-size: 13px;
+            color: var(--primary-light);
+            font-style: italic;
+        }
+
+        .pub-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: 600;
+            margin-top: 6px;
+            margin-right: 4px;
+        }
+
+        .badge-journal { background: #eaf2f8; color: var(--primary); }
+        .badge-conf { background: #fdf2e9; color: #e67e22; }
+        .badge-prep { background: #f9ebea; color: var(--accent); }
+        .badge-award { background: #e8f8f5; color: #1abc9c; }
+        .badge-cover { background: #fef9e7; color: #f39c12; }
+        .badge-patent { background: #f4ecf7; color: #8e44ad; }
+
+        .pub-filter {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .pub-filter button {
+            padding: 6px 16px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: #fff;
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .pub-filter button.active,
+        .pub-filter button:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .pub-links { margin-top: 6px; }
+
+        .pub-links a {
+            display: inline-block;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-weight: 600;
+            margin-right: 6px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .pub-links a:hover { opacity: 0.8; }
+
+        .pub-link-code {
+            background: #ebedef;
+            color: #2c3e50;
+        }
+
+        .pub-link-project {
+            background: #d4efdf;
+            color: #1e8449;
+        }
+
+        /* Awards */
+        .award-item {
+            display: flex;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: flex-start;
+        }
+
+        .award-item:last-child { border-bottom: none; }
+
+        .award-icon {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #fef9e7;
+            color: #f39c12;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .award-text h4 { font-size: 15px; font-weight: 600; }
+        .award-text p { font-size: 13px; color: var(--text-light); }
+
+        /* Teaching */
+        .teach-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 14px;
+        }
+
+        .teach-item:last-child { border-bottom: none; }
+
+        .teach-item .course { font-weight: 600; }
+        .teach-item .year { color: var(--primary-light); font-size: 13px; }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .contact-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .contact-card h3 {
+            font-size: 16px;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .contact-row i {
+            width: 20px;
+            text-align: center;
+            color: var(--primary-light);
+        }
+
+        .contact-row a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        .contact-row a:hover { text-decoration: underline; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            background: var(--primary);
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 56px;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                padding: 12px 24px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            }
+            .hamburger { display: block; }
+
+            .hero-inner {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 24px;
+            }
+
+            .bio-tags { justify-content: center; }
+            .contact-grid { grid-template-columns: 1fr; }
+
+            .avatar { width: 140px; height: 140px; }
+        }
+
+        /* Smooth scroll */
+        html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+        /* Section wrappers */
+        .full-section {
+            padding: 48px 24px;
+        }
+
+        .full-section-alt {
+            padding: 48px 24px;
+            background: var(--bg-alt);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .news-item {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .news-item:last-child { border-bottom: none; }
+
+        .news-date {
+            flex-shrink: 0;
+            font-weight: 600;
+            color: var(--primary-light);
+            font-size: 13px;
+            min-width: 80px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="nav-brand">Xin Shu</a>
+        <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-links">
+            <a href="#about" class="active">About</a>
+            <a href="#news">News</a>
+            <a href="#publications">Publications</a>
+            <a href="#awards">Awards</a>
+            <a href="#teaching">Teaching</a>
+            <a href="#service">Service</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero / About -->
+<section class="hero" id="about">
+    <div class="hero-inner">
+        <div class="avatar-col">
+            <div class="avatar"><img src="3781776323979_.pic_hd.jpg" alt="Xin Shu"></div>
+            <div class="social-links">
+                <a href="mailto:xinshu@cuhk.edu.hk" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://orcid.org/0000-0001-9502-9807" title="ORCID" target="_blank"><i class="fab fa-orcid"></i></a>
+                <a href="https://scholar.google.com/citations?user=enimHD4AAAAJ&hl=zh-CN" title="Google Scholar" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+                <a href="https://github.com/shuxin626" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+        <div class="bio-col">
+            <h1>Xin Shu (舒心)</h1>
+            <div class="title">Postdoctoral Fellow, Department of Biomedical Engineering<br>The Chinese University of Hong Kong</div>
+            <div class="bio-text">
+                I am a Postdoctoral Fellow in the <strong>Department of Biomedical Engineering</strong> at <strong>The Chinese University of Hong Kong (CUHK)</strong>, working with <a href="#" style="color:var(--primary-light)">Prof. Renjie Zhou</a>. I received my Ph.D. in Biomedical Engineering from CUHK (2018–2023) under the Hong Kong PhD Fellowship Scheme, and my B.S. in Electrical Engineering and Information from Sichuan University (2013–2017).
+            </div>
+            <div class="bio-text">
+                My research lies at the intersection of <strong>computational optics</strong>, <strong>optical computing</strong>, and <strong>quantitative phase imaging (QPI)</strong>. I develop novel optical systems and AI-driven algorithms for label-free sensing and optical information processing.
+            </div>
+            <div class="bio-tags">
+                <span class="bio-tag">Computational Optics</span>
+                <span class="bio-tag">Optical Computing</span>
+                <span class="bio-tag">Quantitative Phase Imaging</span>
+                <span class="bio-tag">Deep Learning</span>
+                <span class="bio-tag">Biomedical Imaging</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- News -->
+<section class="full-section" id="news">
+    <div class="container">
+        <h2 class="section-title">News</h2>
+        <div class="news-item">
+            <span class="news-date">Apr 2026</span>
+            <span>Our paper "<strong>An FPGA-Based Real-Time AI Hematology Analyzer with Reagent-Free Imaging</strong>" has been accepted by The 8th International Conference on Machine Vision and Applications (ICMVA 2026).</span>
+        </div>
+        <div class="news-item">
+            <span class="news-date">Jan 2026</span>
+            <span>Delivered an <strong>oral presentation</strong> and a <strong>poster presentation</strong> at SPIE Photonics West 2026, San Francisco (Jan 17–22, 2026).</span>
+        </div>
+        <div class="news-item">
+            <span class="news-date">Nov 2025</span>
+            <span>Received <strong>Excellent Poster Award</strong> at the Conference on Advanced Photonics (SPIE & Chinese Laser Press).</span>
+        </div>
+        <div class="news-item">
+            <span class="news-date">Sep 2025</span>
+            <span>Our paper "<strong>Neural Architecture Search Generated Phase Retrieval Net for Real-Time Off-Axis Quantitative Phase Imaging</strong>" is now published in <em>IEEE Photonics Technology Letters</em>.</span>
+        </div>
+        <div class="news-item">
+            <span class="news-date">Mar 2025</span>
+            <span>US Patent <strong>US12254624B2</strong> on "AI-Enabled Reagent-Free Imaging Hematology Analyzer" officially granted.</span>
+        </div>
+        <div class="news-item">
+            <span class="news-date">Jul 2024</span>
+            <span>Our paper on optical computing won the <strong>Best Paper Award</strong> at the 20th International Conference on Computational Photography (IEEE ICCP 2024).</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- Publications -->
+<section class="full-section" id="publications">
+    <div class="container">
+        <h2 class="section-title">Publications</h2>
+        <p style="font-size:13px; color:var(--text-light); margin-bottom:16px;">
+            <sup>†</sup>Equal contribution &nbsp;&nbsp; *Corresponding author
+        </p>
+        <div class="pub-filter">
+            <button class="active" onclick="filterPubs('all', this)">All</button>
+            <button onclick="filterPubs('journal', this)">Journals</button>
+            <button onclick="filterPubs('conference', this)">Conferences</button>
+            <button onclick="filterPubs('prep', this)">In Preparation</button>
+            <button onclick="filterPubs('patent', this)">Patents</button>
+        </div>
+        <ul class="pub-list" id="pubList">
+            <!-- Journal Papers -->
+            <li class="pub-item" data-type="journal">
+                <div class="pub-title">Neural Architecture Search Generated Phase Retrieval Net for Real-Time Off-Axis Quantitative Phase Imaging</div>
+                <div class="pub-authors"><span class="me">X. Shu</span>, M. Niu, Y. Zhang, W. Luo, and R. Zhou*</div>
+                <div class="pub-venue">IEEE Photonics Technology Letters, vol. 37, pp. 1069–1072, 2025.</div>
+                <span class="pub-badge badge-journal">Journal</span>
+                <div class="pub-links">
+                    <a href="https://github.com/shuxin626/NAS-Phase-Retrieval-Net" target="_blank" class="pub-link-code"><i class="fab fa-github"></i> Code</a>
+                </div>
+            </li>
+            <li class="pub-item" data-type="journal">
+                <div class="pub-title">High-Performance Real-World Optical Computing Trained by In Situ Gradient-Based Model-Free Optimization</div>
+                <div class="pub-authors">G. Zhao<sup>†</sup>*, <span class="me">X. Shu<sup>†</sup></span>, and R. Zhou</div>
+                <div class="pub-venue">IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 47, pp. 7194–7205, 2025.</div>
+                <span class="pub-badge badge-journal">Journal</span>
+                <span class="pub-badge badge-award"><i class="fas fa-trophy"></i> Best Paper – ICCP 2024</span>
+                <div class="pub-links">
+                    <a href="https://shuxin626.github.io/mfo_optical_computing/index.html" target="_blank" class="pub-link-project"><i class="fas fa-globe"></i> Project Page</a>
+                    <a href="https://github.com/shuxin626/Model-free-Computational-Optics" target="_blank" class="pub-link-code"><i class="fab fa-github"></i> Code</a>
+                </div>
+            </li>
+            <li class="pub-item" data-type="journal">
+                <div class="pub-title">Complex Wave and Phase Retrieval from A Single Off-Axis Interferogram</div>
+                <div class="pub-authors">G. Luo, Y. He, <span class="me">X. Shu</span>, R. Zhou, and T. Blu*</div>
+                <div class="pub-venue">JOSA A, vol. 40, pp. 85–95, 2023.</div>
+                <span class="pub-badge badge-journal">Journal</span>
+            </li>
+            <li class="pub-item" data-type="journal">
+                <div class="pub-title">Artificial-Intelligence-Enabled Reagent-Free Imaging Hematology Analyzer</div>
+                <div class="pub-authors"><span class="me">X. Shu<sup>†</sup></span>, S. Sansare<sup>†</sup>, D. Jin, X. Zeng, K. Y. Tong, R. Pandey*, and R. Zhou*</div>
+                <div class="pub-venue">Advanced Intelligent Systems, vol. 3, 2000277, 2021.</div>
+                <span class="pub-badge badge-journal">Journal</span>
+                <span class="pub-badge badge-cover"><i class="fas fa-star"></i> Inside Front Cover</span>
+            </li>
+            <li class="pub-item" data-type="journal">
+                <div class="pub-title">Portable Quantitative Phase Microscope for Material Metrology and Biological Imaging</div>
+                <div class="pub-authors">M. Niu, G. Luo, <span class="me">X. Shu</span>, F. Qu, S. Zhou, Y. P. Ho, N. Zhao, and R. Zhou*</div>
+                <div class="pub-venue">Photonics Research, vol. 8, pp. 1253–1259, 2020.</div>
+                <span class="pub-badge badge-journal">Journal</span>
+            </li>
+            <!-- Conferences -->
+            <li class="pub-item" data-type="conference">
+                <div class="pub-title">Learning Phase Retrieval without Using Real Data</div>
+                <div class="pub-authors">Y. Zhang, W. Luo, <span class="me">X. Shu</span>, and R. Zhou*</div>
+                <div class="pub-venue">IEEE TENCON 2022, pp. 1–3, Hong Kong, China, Nov 2022.</div>
+                <span class="pub-badge badge-conf">Conference</span>
+            </li>
+            <li class="pub-item" data-type="conference">
+                <div class="pub-title">Learning End-to-End Phase Retrieval Using Only One Interferogram with Mixed-Context Network</div>
+                <div class="pub-authors">W. Luo, Y. Zhang, <span class="me">X. Shu</span>, M. Niu, and R. Zhou*</div>
+                <div class="pub-venue">Proc. SPIE 11970, QPI VIII, 119700A, San Francisco, Jan 2022.</div>
+                <span class="pub-badge badge-conf">Conference</span>
+            </li>
+            <li class="pub-item" data-type="conference">
+                <div class="pub-title">Label-Free Analysis of E. coli Viability Using Quantitative Phase Imaging and Machine Learning</div>
+                <div class="pub-authors">Y. Nie, <span class="me">X. Shu</span>, and R. Zhou*</div>
+                <div class="pub-venue">Proc. SPIE 11970, QPI VIII, 119700G, San Francisco, Jan 2022.</div>
+                <span class="pub-badge badge-conf">Conference</span>
+            </li>
+            <li class="pub-item" data-type="conference">
+                <div class="pub-title">Compact and Ease-of-Use Quantitative Phase Microscopy for Real-Time Live-Cell Imaging</div>
+                <div class="pub-authors"><span class="me">X. Shu</span>, Y. Zhang, M. Niu, W. Luo, and R. Zhou*</div>
+                <div class="pub-venue">Proc. SPIE 11970, QPI VIII, 1197004, San Francisco, Jan 2022.</div>
+                <span class="pub-badge badge-conf">Conference</span>
+            </li>
+            <li class="pub-item" data-type="conference">
+                <div class="pub-title">Portable and Wireless Quantitative Phase Microscope</div>
+                <div class="pub-authors"><span class="me">X. Shu</span>, Z. Han, M. Niu, H. Chen*, and R. Zhou*</div>
+                <div class="pub-venue">Proc. SPIE 11653, QPI VII, 116531L, San Francisco, Mar 2021.</div>
+                <span class="pub-badge badge-conf">Conference</span>
+            </li>
+            <li class="pub-item" data-type="conference">
+                <div class="pub-title">Deep Learning Based Phase Retrieval in Quantitative Phase Microscopy</div>
+                <div class="pub-authors">Y. Yao, <span class="me">X. Shu</span>, and R. Zhou*</div>
+                <div class="pub-venue">Proc. SPIE 11351, Unconventional Optical Imaging II, 113510W, Apr 2020.</div>
+                <span class="pub-badge badge-conf">Conference</span>
+            </li>
+            <li class="pub-item" data-type="conference">
+                <div class="pub-title">White Blood Cell Classification Using Quantitative Phase Microscopy Based Deep Learning</div>
+                <div class="pub-authors"><span class="me">X. Shu<sup>†</sup></span>, S. Sansare<sup>†</sup>, D. Jin, K. Y. Tong, R. Pandey*, and R. Zhou*</div>
+                <div class="pub-venue">Biophotonics Congress, OSA, Paper DT3B.3, Tucson, Apr 2019.</div>
+                <span class="pub-badge badge-conf">Conference</span>
+            </li>
+            <!-- Patent -->
+            <li class="pub-item" data-type="patent">
+                <div class="pub-title">Artificial Intelligence Enabled Reagent-Free Imaging Hematology Analyzer</div>
+                <div class="pub-authors">R. Zhou, <span class="me">X. Shu</span>, and R. Pandey</div>
+                <div class="pub-venue">US Patent: US12254624B2, granted 18 March 2025.</div>
+                <span class="pub-badge badge-patent"><i class="fas fa-certificate"></i> US Patent</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- Awards -->
+<section class="full-section-alt" id="awards">
+    <div class="container">
+        <h2 class="section-title">Awards & Honors</h2>
+        <div class="award-item">
+            <div class="award-icon"><i class="fas fa-trophy"></i></div>
+            <div class="award-text">
+                <h4>Excellent Poster Award</h4>
+                <p>Conference on Advanced Photonics, Chinese Laser Press & SPIE, Nov 2025</p>
+            </div>
+        </div>
+        <div class="award-item">
+            <div class="award-icon"><i class="fas fa-trophy"></i></div>
+            <div class="award-text">
+                <h4>Best Paper Award</h4>
+                <p>20th International Conference on Computational Photography (ICCP), IEEE, Jul 2024</p>
+            </div>
+        </div>
+        <div class="award-item">
+            <div class="award-icon"><i class="fas fa-award"></i></div>
+            <div class="award-text">
+                <h4>Best Oral Presentation Award</h4>
+                <p>3rd International Conference on Computational Imaging, CSOE, Dec 2023</p>
+            </div>
+        </div>
+        <div class="award-item">
+            <div class="award-icon"><i class="fas fa-award"></i></div>
+            <div class="award-text">
+                <h4>Best Poster Presentation Award</h4>
+                <p>3rd International Conference on Computational Imaging, CSOE, Dec 2023</p>
+            </div>
+        </div>
+        <div class="award-item">
+            <div class="award-icon"><i class="fas fa-medal"></i></div>
+            <div class="award-text">
+                <h4>Hong Kong PhD Fellowship Scheme</h4>
+                <p>University Grants Committee, 2018 – 2022</p>
+            </div>
+        </div>
+        <div class="award-item">
+            <div class="award-icon"><i class="fas fa-medal"></i></div>
+            <div class="award-text">
+                <h4>Outstanding Graduate of Sichuan Province</h4>
+                <p>Sichuan Provincial Department of Education, 2017</p>
+            </div>
+        </div>
+        <div class="award-item">
+            <div class="award-icon"><i class="fas fa-medal"></i></div>
+            <div class="award-text">
+                <h4>National Scholarship (×3)</h4>
+                <p>Ministry of Education of the People's Republic of China, 2014, 2015, 2016</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Teaching -->
+<section class="full-section" id="teaching">
+    <div class="container">
+        <h2 class="section-title">Teaching</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px;">
+            <div>
+                <h3 style="font-size:17px; margin-bottom:14px; color:var(--primary);">Teaching Assistant</h3>
+                <div class="teach-item">
+                    <span class="course">BMEG3440</span> – Global Engineering Medical Innovation
+                    <br><span class="year">CUHK, 2020/21, 2024/25</span>
+                </div>
+                <div class="teach-item">
+                    <span class="course">BMEG2300</span> – Circuits and Signals for BME
+                    <br><span class="year">CUHK, 2018/19, 2019/20</span>
+                </div>
+                <div class="teach-item">
+                    <span class="course">BMEG3130</span> – Tele-medicine and Mobile Healthcare
+                    <br><span class="year">CUHK, 2020/21</span>
+                </div>
+            </div>
+            <div>
+                <h3 style="font-size:17px; margin-bottom:14px; color:var(--primary);">Student Mentoring</h3>
+                <div class="teach-item">
+                    <span class="course">Dayan Melisov</span> – Final Year Project
+                    <br><span class="year">BME Department, CUHK, 2020/21</span>
+                </div>
+                <div class="teach-item">
+                    <span class="course">Yitong Wu</span> – MSc Thesis Project
+                    <br><span class="year">BME Department, CUHK, 2023/24</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service -->
+<section class="full-section-alt" id="service">
+    <div class="container">
+        <h2 class="section-title">Professional Service</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px;">
+            <div>
+                <h3 style="font-size:17px; margin-bottom:14px; color:var(--primary);">Professional Societies</h3>
+                <div class="teach-item">
+                    <span class="course">Regular Member</span> – SIGGRAPH Group, ACM
+                    <br><span class="year">Oct 2025 – Present</span>
+                </div>
+                <div class="teach-item">
+                    <span class="course">Member</span> – SPIE
+                    <br><span class="year">Jan 2026 – Present</span>
+                </div>
+            </div>
+            <div>
+                <h3 style="font-size:17px; margin-bottom:14px; color:var(--primary);">Journal Referee</h3>
+                <div class="teach-item">Photonics Research <span class="year">(OPTICA)</span></div>
+                <div class="teach-item">Optics Express <span class="year">(OPTICA)</span></div>
+                <div class="teach-item">JOSA A <span class="year">(OPTICA)</span></div>
+                <div class="teach-item">IEEE Photonics Technology Letters <span class="year">(IEEE)</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="full-section" id="contact">
+    <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3><i class="fas fa-building"></i> &nbsp;Office</h3>
+                <div class="contact-row">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Room 212A, Run Run Shaw Science Building<br>The Chinese University of Hong Kong<br>Shatin, N.T., Hong Kong SAR, China</span>
+                </div>
+                <div class="contact-row">
+                    <i class="fas fa-phone"></i>
+                    <span>(+852) 6043-7851</span>
+                </div>
+            </div>
+            <div class="contact-card">
+                <h3><i class="fas fa-link"></i> &nbsp;Links</h3>
+                <div class="contact-row">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:xinshu@cuhk.edu.hk">xinshu@cuhk.edu.hk</a>
+                </div>
+                <div class="contact-row">
+                    <i class="fab fa-orcid"></i>
+                    <a href="https://orcid.org/0000-0001-9502-9807" target="_blank">0000-0001-9502-9807</a>
+                </div>
+                <div class="contact-row">
+                    <i class="fas fa-graduation-cap"></i>
+                    <a href="https://scholar.google.com/citations?user=enimHD4AAAAJ&hl=zh-CN" target="_blank">Google Scholar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    &copy; 2026 Xin Shu. Built with GitHub Pages.
+</footer>
+
+<script>
+    // Publication filter
+    function filterPubs(type, btn) {
+        const items = document.querySelectorAll('.pub-item');
+        const buttons = document.querySelectorAll('.pub-filter button');
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        items.forEach(item => {
+            if (type === 'all' || item.getAttribute('data-type') === type) {
+                item.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const top = section.offsetTop - 80;
+            if (window.scrollY >= top) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Close mobile nav on link click
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.remove('open');
+        });
+    });
+</script>
+
+</body>
+</html>
